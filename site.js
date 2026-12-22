@@ -7,7 +7,7 @@ const CONFIG={web3formsKey:'',goatcounter:'',googleAnalytics:''};
  if(CONFIG.googleAnalytics){const s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+CONFIG.googleAnalytics;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',CONFIG.googleAnalytics);}
  const p=document.getElementById('privacy');if(p&&on)p.textContent='This site counts visits to understand what people read. No personal details are collected.';
  const f=document.getElementById('cf');if(f)f.addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('fs');
-  if(!CONFIG.web3formsKey){s.textContent='The form is not connected yet. Please email rtrppfarhan3206@gmail.com.';return}
+  if(!CONFIG.web3formsKey){const d=new FormData(f);if(d.get('company'))return;const subject=encodeURIComponent((d.get('topic')||'Hello')+' — message from thefarhanfactor.in');const body=encodeURIComponent('Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\n\n'+d.get('message'));s.textContent='Opening your email app with the message ready to send.';location.href='mailto:rtrppfarhan3206@gmail.com?subject='+subject+'&body='+body;return}
   s.textContent='Sending...';const d=new FormData(f);d.append('access_key',CONFIG.web3formsKey);d.append('subject','Message from thefarhanfactor.in');
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d});const j=await r.json();s.textContent=j.success?'Thank you. Your message was sent.':'Could not send. Please email rtrppfarhan3206@gmail.com.';if(j.success)f.reset()}catch(x){s.textContent='Could not send. Please email rtrppfarhan3206@gmail.com.'}});
 })();
