@@ -1,5 +1,5 @@
 /* Fill these in to switch things on. Leave '' to keep them off. */
-const CONFIG={web3formsKey:'2e4f13f4-d5e5-4b39-99f2-df54c7916643',goatcounter:'',googleAnalytics:''};
+const CONFIG={web3formsKey:'2e4f13f4-d5e5-4b39-99f2-df54c7916643',goatcounter:'thefarhanfactor',googleAnalytics:''};
 (function(){
  const on=CONFIG.goatcounter||CONFIG.googleAnalytics;
  if(CONFIG.goatcounter){const s=document.createElement('script');s.async=1;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+CONFIG.goatcounter+'.goatcounter.com/count';document.head.appendChild(s);
